@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jmj-build": {
+      "type": "http",
+      "url": "https://build.jmjbillings.com/mcp"
+    }
+  }
+}
