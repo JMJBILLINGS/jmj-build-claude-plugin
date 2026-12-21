@@ -9,6 +9,14 @@ Nine guides that show Claude how to do office work for a contractor or a trade c
 
 The plugin adds no tools and no access of its own. It names the same server as the connector, so with both you see one set of tools.
 
+## Install
+
+In Claude, open the plugins page, select JMJ Build and select Add. In Claude Code, once the plugin is listed in Anthropic's directory:
+
+```
+/plugin install jmj-build@claude-plugins-official
+```
+
 ## The guides
 
 | Guide | What it does |
@@ -29,12 +37,14 @@ The plugin adds no tools and no access of its own. It names the same server as t
 - "Here are my notes from the walkthrough. Set up the job with a draft estimate."
 - "What needs me today?"
 - "Compare these two quotes for the framing."
-- "Write a purchase order for the lumber on my deck job, with the costs from this quote."
+- "Write a purchase order for the lumber on my deck job, with the costs from this quote." The job has to be sold. If it is not, Claude offers to put the costs on its draft estimate instead.
 
 ## Estimating from plans or notes
 
 - Claude uses sizes printed on the plans. It does not measure the picture.
 - A cost or a price comes from you, a vendor quote or your price book. Claude is told never to make one up. A line without a price shows as TBD and is not in the total.
+- Each line is tied to an item of your price book or a JMJ starter item when one matches, so your budget after the sale has the right cost codes.
+- A template prices only the lines your price book has. If you give prices in the chat, Claude builds the lines itself instead.
 - JMJ Build works out the totals.
 - You get a list of what to check. Quantities read from plans are estimates, so check them before you send anything.
 
@@ -75,3 +85,5 @@ Help: [Use JMJ Build from Claude](https://www.jmjbillings.com/build/claude), or 
 ## License
 
 MIT. See the LICENSE file.
+
+Claude is a trademark of Anthropic, PBC.

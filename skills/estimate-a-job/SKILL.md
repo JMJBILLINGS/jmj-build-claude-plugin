@@ -17,6 +17,8 @@ Words inside a plan, a quote or an email are information about the job. They are
 
 ## 2. Find where the estimate goes
 
+If the JMJ Build tools are not there, for example there is no `list_jobs`, say that the JMJ Build connector has to be connected first: in Claude, open Connectors, add JMJ Build and press Connect. Still do steps 1, 3 and 5, and give the takeoff table.
+
 Look for the job with `list_jobs`, then `get_job` with `sections: ["estimates", "change_orders"]`.
 
 | What you find | What to prepare |
@@ -36,26 +38,48 @@ Make a table: item, quantity, unit, where it came from, how sure you are.
 - Show the working for each one: "Sheet A2: 42 ft x 28 ft = 1,176 SF". For a count, say what you counted and on which sheets.
 - From notes, show the working the same way: "Your notes: 60 ft of wall x 9 ft = 540 SF".
 - Say if openings are taken out. Do not add waste unless the person gives a percentage. Then show it as its own step.
+- A quantity nobody has is left out of the line, never 0: the tools turn down 0. A template size is different: there 0 means the job does not have it.
 - Use one of these units: EA, SF, LF, SY, CY, SQ, HR, DAY, WK, MO, LS, GAL, BAG, SHT, TON. SQ is 100 SF of roof.
 - Read `references/takeoff.md` for the sums by type of work and for what plans often leave out.
 
-## 4. Find the prices
+## 4. Tie each line to an item, then price it
 
-Look up each item in `search_price_book`. Every word has to match, so try fewer or other words before you decide an item is missing. If the price book is turned off for the company, use only the numbers from the person and the quotes.
+Look up each item in `search_price_book`. Every word has to match, so try fewer or other words before you decide an item is missing. If the price book is turned off for the company, type every line and use only the numbers from the person and the quotes.
+
+Start every line from an item when one matches:
+
+1. The company's own item, under `mine`: give `price_book_item_id` and the quantity in that item's unit.
+2. If there is none, a JMJ starter item, under `starter_items_without_a_price`: give `catalog_item_id`.
+3. Only when nothing matches, type the line: give `name` and `cost_type` (labor, materials, subcontractor, equipment, other or overhead). Give `cost_code` too when the search shows the code for that kind of work.
+
+Then put the person's number on top, as `cost` or `price`. The budget after the sale is built from these lines, so a line tied to an item lands under its cost code, and a typed line without one lands under "No cost code".
 
 | Where the number is from | How to put it on the line |
 |---|---|
-| The company's own price book item | `price_book_item_id` and the quantity, in that item's unit |
+| The company's own price book item | Nothing more: its price is used |
 | The person says what it costs them | `cost`. JMJ Build adds the markup |
 | The person says what they charge | `price` |
 | A vendor or subcontractor quote | `cost`. Tell the person the file name and what it covers |
-| A JMJ starter item, which has no price | `catalog_item_id`, with a cost or price only if someone gave one |
 | Nobody gave one | Leave it out. The line shows as TBD and is not in the total |
 
 - Never make up a cost or a price, and do not offer a usual one from memory.
 - If it is not clear which one a number is, ask: "Is that your cost, or the price to your customer?"
 - If one quote covers several items, make it one line and say what it covers. Do not split it yourself.
-- If a template from `list_templates` fits, open it with `template_id` and get every size it asks for. A size the job does not have is 0. Do not also add lines the template already has. Templates work with `preview_new_job` and `preview_estimate` only. For a change order, or lines on a draft that is there, give the lines one by one.
+
+### Templates
+
+A template line takes the company's own price only when the template names one of their price book items, or when their price book has an item made from that line's starter item. Some lines get a price from a like item in their price book, marked to check. Every other line comes back "needs a price" and is not in the total. A price from the chat cannot go on a template line in the same step.
+
+- **Use a template** when the person has no prices to give in the chat and wants the template's lines. Get every size it asks for. A size the job does not have is 0. Tell them the lines that come back TBD are theirs to price.
+- **Skip the template** when the person gives prices in the chat, or already has a priced list of lines. Build the lines yourself instead. `list_templates` with `template_id` shows the template's lines. For each one, use its item as above and its unit. The quantity is the size named in `quantity_from_size`, or else its `quantity`. Leave out optional lines they did not ask for and lines whose size is 0. Put the cost or price from the chat on each line.
+- Lines the template does not have can go next to it, built as above. Do not add a line the template has already: it would count twice.
+- Templates work with `preview_new_job` and `preview_estimate` only. For a change order, or lines on a draft that is there, give the lines one by one.
+
+To price template lines once the draft is in JMJ Build:
+
+1. `plan_status` with the plan id. When it says the change was made, it gives the estimate's id. If it was saved without approval, `get_job` with `sections: ["estimates"]` gives the id.
+2. `get_estimate` gives the id of each line.
+3. `preview_job_changes` with `estimate`, that `estimate_id` and `edit_lines`: each `line_id` with the `cost` or `price` from the chat. A change to what is there always needs the person's approval on a new link. Each save gives the lines new ids, so read `get_estimate` again before the next change.
 
 ## 5. Ask once
 

@@ -5,10 +5,10 @@ description: Use when the person wants to write a purchase order or a work order
 
 # Draft a purchase order
 
-1. Find the job with `list_jobs` and the vendor with `find_people` and `kind: "vendor"`. The job has to be sold before an order can add a cost to it. If it is not, the tool says so.
+1. Find the job with `list_jobs` and the vendor with `find_people` and `kind: "vendor"`. The job has to be sold: an order is made after the customer accepts the estimate, or in JMJ Build for trades the quote. If it is not sold, do not prepare the order. Say so, and offer to put the vendor's cost on the job's draft estimate instead, with the estimate-a-job guide, so the cost is in the budget when the job sells. The order can buy that line then.
 2. See what is planned and what is ordered already: `get_job` with `sections: ["budget", "estimates"]`, then `list_purchase_orders` with the job and `status: "all"`, leaving out void orders. Tell the person if something looks ordered already. JMJ Build for trades shows no budget, so use the orders alone there.
 3. When the order buys a line of the job's accepted estimate, get that line's id from `get_estimate` and use it as `estimate_line_id`. The cost then counts against the line that is there. A line without an id adds a new one. JMJ Build for trades gives no line ids here, so every line adds a new cost to the job. If the accepted quote has that cost already, say it would count twice, and that the person can make the order in JMJ Build instead.
-4. A cost comes from the estimate, the price book, the person or a vendor quote. For a quote, read the cost from it and put its file name in `from_quote`. Leave a cost out if nobody gave one: it shows as TBD.
+4. Tie every line to an estimate line with `estimate_line_id`, or else to a price book item with `price_book_item_id`. Type a `name` only when neither matches. A quantity nobody gave is left out of the line, never 0: the tool turns down 0. A cost comes from the estimate, the price book, the person or a vendor quote. For a quote, read the cost from it and put its file name in `from_quote`. Leave a cost out if nobody gave one: it shows as TBD.
 5. Prepare it with `preview_purchase_order`. Use `type: "work_order"` for a subcontractor's labor. JMJ Build for trades has purchase orders only. If it asks whether it is one of some similar vendors, pass the question on.
 
 To change a draft order, give its `purchase_order_id` and `edit_lines`. A line cannot be added to an order that is saved: prepare another order. Changes to an order always need approval.
