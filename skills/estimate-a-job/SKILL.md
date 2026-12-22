@@ -77,9 +77,9 @@ A template line takes the company's own price only when the template names one o
 
 To price template lines once the draft is in JMJ Build:
 
-1. `plan_status` with the plan id. When it says the change was made, it gives the estimate's id. If it was saved without approval, `get_job` with `sections: ["estimates"]` gives the id.
+1. `plan_status` with the plan id. When it says the change was made, it gives the estimate's id. If it was saved at once, in the chat or without approval, `get_job` with `sections: ["estimates"]` gives the id.
 2. `get_estimate` gives the id of each line.
-3. `preview_job_changes` with `estimate`, that `estimate_id` and `edit_lines`: each `line_id` with the `cost` or `price` from the chat. A change to what is there always needs the person's approval on a new link. Each save gives the lines new ids, so read `get_estimate` again before the next change.
+3. `preview_job_changes` with `estimate`, that `estimate_id` and `edit_lines`: each `line_id` with the `cost` or `price` from the chat. A change to what is there always needs the person's approval, in the chat or on a new link. Each save gives the lines new ids, so read `get_estimate` again before the next change.
 
 ## 5. Ask once
 
@@ -103,11 +103,16 @@ A price nobody has can stay open. Do not hold up the draft for it.
 
 ## Finish
 
+The person may be asked in the chat whether to save it, with the choices "Save it in JMJ Build" and "Do not save". Never tell them which to choose, and never say it is saved until an answer says `saved: true`.
+
 Look at the answer and tell the person which of these it is:
 
-- `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.
-- `approve_at`: nothing is saved yet. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because`, say why it waits.
-- `saved: true`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
+- `saved: true` with `approved_in_chat: true`: they chose "Save it in JMJ Build" in the chat, and it is saved. Say so and give `open_in_jmj`.
+- `saved: true` without `approved_in_chat`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
+- `turned_down: true` (it has no `approve_at`): they chose "Do not save", and nothing was made. Say so. Prepare it again only if they ask.
+- `already_decided`: it was answered before. Pass on what it says, as written, and give `approve_at` if the answer has it. Do not prepare it again on your own.
+- `approve_at`: it is waiting for approval on the page. This is also the answer when they closed the question or did not answer in time. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because` or `not_saved`, say what it says. Nothing is saved yet, unless the answer has `nothing_made_yet: false` or `made_so_far`: then say that part of it may be saved already, and what `not_saved` says.
+- any other `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.
 
 Pass on every line in `check`, and `also` if it is there.
 
@@ -125,7 +130,7 @@ Give this list with the parts that apply filled in:
 
 A takeoff from plans is an estimate. The person is the one who checks it against the plans. They send it from JMJ Build. These tools send nothing.
 
-After they say they approved it, `plan_status` gives the ids, and `get_estimate` reads it back.
+After they say they approved it on the page, `plan_status` gives the ids, and `get_estimate` reads it back.
 
 ## A trade company
 
