@@ -8,6 +8,7 @@
     "url": "https://www.jmjbillings.com"
   },
   "homepage": "https://www.jmjbillings.com/build/claude",
+  "repository": "https://github.com/JMJBILLINGS/jmj-build-claude-plugin",
   "license": "MIT",
   "keywords": [
     "construction",
@@ -17,7 +18,7 @@
     "takeoff",
     "job-management"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.jmjbillings.com/build/claude",
   "supportUrl": "https://www.jmjbillings.com/build/claude",
   "privacyPolicyUrl": "https://portal.jmjbillings.com/privacy-policy",
