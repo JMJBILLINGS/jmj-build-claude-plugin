@@ -17,12 +17,17 @@ In JMJ Build for trades, prepare the job without `estimate`. The person makes a 
 
 ## Finish
 
+The person may be asked in the chat whether to save it, with the choices "Save it in JMJ Build" and "Do not save". A new job with schedule items is never asked in the chat: it is approved on the page. Never tell them which to choose, and never say it is saved until an answer says `saved: true`.
+
 Look at the answer and tell the person which of these it is:
 
-- `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.
-- `approve_at`: nothing is saved yet. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because`, say why it waits.
-- `saved: true`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
+- `saved: true` with `approved_in_chat: true`: they chose "Save it in JMJ Build" in the chat, and it is saved. Say so and give `open_in_jmj`.
+- `saved: true` without `approved_in_chat`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
+- `turned_down: true` (it has no `approve_at`): they chose "Do not save", and nothing was made. Say so. Prepare it again only if they ask.
+- `already_decided`: it was answered before. Pass on what it says, as written, and give `approve_at` if the answer has it. Do not prepare it again on your own.
+- `approve_at`: it is waiting for approval on the page. This is also the answer when they closed the question or did not answer in time. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because` or `not_saved`, say what it says. Nothing is saved yet, unless the answer has `nothing_made_yet: false` or `made_so_far`: then say that part of it may be saved already, and what `not_saved` says.
+- any other `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.
 
 Pass on every line in `check`, and `also` if it is there.
 
-Then give a short list of what is still open. After they say they approved it, `plan_status` gives the result and the ids.
+Then give a short list of what is still open. After they say they approved it on the page, `plan_status` gives the result and the ids.

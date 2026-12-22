@@ -13,4 +13,13 @@ description: Use when the person wants to check a job or an estimate against the
 
 JMJ Build for trades does not compare budgets, and `job_history` says so. Use `list_jobs` with `stage: "complete"` and `include_archived: true` there, and compare contract and spent only.
 
-If the person wants a line added to a draft estimate, prepare it with `preview_job_changes` and `add_lines`. Tie the line to a price book or starter item from `search_price_book` when one matches, with the cost or price they chose on top; type it, with its cost type, only when nothing matches. Leave out a quantity nobody gave, never 0. The answer has a link in `approve_at`, and nothing is saved until they approve there, or it has `saved: true` and is saved already. Say which. If it has `saved: false`, say what the answer says and do not try again on your own. In JMJ Build for trades the person changes the quick quote in JMJ Build.
+If the person wants a line added to a draft estimate, prepare it with `preview_job_changes` and `add_lines`. Tie the line to a price book or starter item from `search_price_book` when one matches, with the cost or price they chose on top; type it, with its cost type, only when nothing matches. Leave out a quantity nobody gave, never 0. In JMJ Build for trades the person changes the quick quote in JMJ Build.
+
+The person may be asked in the chat whether to save the line, with the choices "Save it in JMJ Build" and "Do not save". Never tell them which to choose, and never say it is saved until an answer says `saved: true`. Tell the person which of these the answer is:
+
+- `saved: true` with `approved_in_chat: true`: they chose "Save it in JMJ Build" in the chat, and it is saved. Say so and give `open_in_jmj`.
+- `saved: true` without `approved_in_chat`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
+- `turned_down: true` (it has no `approve_at`): they chose "Do not save", and nothing was made. Say so. Prepare it again only if they ask.
+- `already_decided`: it was answered before. Pass on what it says, as written, and give `approve_at` if the answer has it. Do not prepare it again on your own.
+- `approve_at`: it is waiting for approval on the page. This is also the answer when they closed the question or did not answer in time. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because` or `not_saved`, say what it says. Nothing is saved yet, unless the answer has `nothing_made_yet: false` or `made_so_far`: then say that part of it may be saved already, and what `not_saved` says.
+- any other `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.

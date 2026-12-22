@@ -50,7 +50,10 @@ In Claude, open the plugins page, select JMJ Build and select Add. In Claude Cod
 
 ## What changes, and when
 
-- By default nothing in JMJ Build changes until you approve it on a page in JMJ Build. Claude gives you the link.
+- By default nothing in JMJ Build changes until you approve it.
+- When a change needs your approval, Claude can ask you in the chat. You see a summary of what will be saved and what to check, and choose "Save it in JMJ Build" or "Do not save". Claude never chooses for you.
+- Otherwise Claude gives you a link to a page in JMJ Build, where you approve it or turn it down. If you do not answer the question in the chat in time, nothing is saved, and the change can still be approved on its page until the link runs out, 24 hours after Claude prepared it.
+- Always on the page, never in the chat: publishing a schedule, any schedule or crew change (including a new job with schedule items), daily log entries, and changing or approving a purchase order. Long changes go to the page too. Some places Claude runs do not show the question, and there you use the link.
 - If the account owner allows it and you turn it on for yourself, new items such as jobs, drafts and to-dos are saved without that step. Changes to what is already there, crew on a schedule item, daily log entries, publishing a schedule and approving a purchase order always need your approval.
 - Claude cannot send an estimate or an order, pay anything or delete anything in JMJ Build. You do that there.
 - Claude cannot put a file into JMJ Build or open one stored there. Attach plans and quotes to the chat.
@@ -77,7 +80,7 @@ This does not work when Claude Code runs on an API key or through another cloud 
 
 - **Claude has no JMJ Build tools.** Open Connectors in Claude, add JMJ Build and press Connect.
 - **It says the account owner has to connect first.** Ask the owner to connect once. Then connect your own login.
-- **The approval link has expired.** Links work for 24 hours. Ask Claude to prepare it again and use only the new link.
+- **The approval link has expired.** Links work for 24 hours, also after a question in the chat that you did not answer. Ask Claude to prepare it again and use only the new link.
 - **A tool says it is not part of JMJ Build for trades.** That is expected. Do that part in JMJ Build.
 
 Help: [Use JMJ Build from Claude](https://www.jmjbillings.com/build/claude), or write to info@jmjbillings.com.
