@@ -9,13 +9,9 @@ Nine guides that show Claude how to do office work for a contractor or a trade c
 
 The plugin adds no tools and no access of its own. It names the same server as the connector, so with both you see one set of tools.
 
-## Install
+## Add it
 
-In Claude, open the plugins page, select JMJ Build and select Add. In Claude Code, once the plugin is listed in Anthropic's directory:
-
-```
-/plugin install jmj-build@claude-plugins-official
-```
+In Claude, open the plugins page, select JMJ Build and select Add.
 
 ## The guides
 
@@ -62,19 +58,15 @@ In Claude, open the plugins page, select JMJ Build and select Add. In Claude Cod
 
 ## What data it uses
 
-The plugin is text files and one server address. It runs no code and has no hooks. It connects to one server, `https://build.jmjbillings.com/mcp`, which is JMJ Build itself. What Claude looks up or prepares goes through that server with your login. The plugin itself stores nothing. What you attach to a chat is handled by Anthropic under its terms.
+The plugin is text files and one server address. It runs no code. It connects to one server, which is JMJ Build itself. What Claude looks up or prepares goes through that server with your login. The plugin itself stores nothing. What you attach to a chat is handled by Anthropic under its terms.
 
 [Privacy policy](https://portal.jmjbillings.com/privacy-policy)
 
 ## Claude Code
 
-The guides load in Claude Code. Signing in to JMJ Build from Claude Code is not available: the connector's sign-in works in Claude on the web, desktop and mobile. This is what to do instead:
+The guides work in Claude Code too, but you cannot sign in to JMJ Build from there. Connect JMJ Build in your Claude account first, on the web, desktop or mobile. Then use Claude Code signed in with that same account.
 
-1. Add the JMJ Build connector to your Claude account and connect it there.
-2. Use Claude Code signed in with that same account. It can use the connectors of your account.
-3. If `/mcp` shows this plugin's jmj-build server asking you to sign in, turn that server off there. Until you do, Claude Code may show only this server and not the connector, because both have the same address.
-
-This does not work when Claude Code runs on an API key or through another cloud provider.
+If Claude Code lists a jmj-build server from this plugin and asks you to sign in to it, turn that server off there. It has the same address as the connector, and only one of them is shown.
 
 ## Something is not working
 
