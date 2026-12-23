@@ -1,13 +1,13 @@
 {
   "name": "jmj-build",
   "displayName": "JMJ Build",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Estimate jobs from plans or notes, draft purchase orders, compare bids, write daily logs and see what needs you today, with your own JMJ Build jobs. Nothing is sent to a customer or vendor.",
   "author": {
     "name": "JMJ Billing LLC",
-    "url": "https://www.jmjbillings.com"
+    "url": "https://www.jmjlogic.com"
   },
-  "homepage": "https://www.jmjbillings.com/build/claude",
+  "homepage": "https://www.jmjlogic.com/build/claude",
   "repository": "https://github.com/JMJBILLINGS/jmj-build-claude-plugin",
   "license": "MIT",
   "keywords": [
@@ -19,8 +19,8 @@
     "job-management"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://www.jmjbillings.com/build/claude",
-  "supportUrl": "https://www.jmjbillings.com/build/claude",
-  "privacyPolicyUrl": "https://portal.jmjbillings.com/privacy-policy",
-  "termsOfServiceUrl": "https://portal.jmjbillings.com/terms-of-service"
+  "documentationUrl": "https://www.jmjlogic.com/build/claude",
+  "supportUrl": "https://www.jmjlogic.com/build/claude",
+  "privacyPolicyUrl": "https://billings.jmjlogic.com/privacy-policy",
+  "termsOfServiceUrl": "https://billings.jmjlogic.com/terms-of-service"
 }
