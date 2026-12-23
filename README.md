@@ -60,7 +60,7 @@ In Claude, open the plugins page, select JMJ Build and select Add.
 
 The plugin is text files and one server address. It runs no code. It connects to one server, which is JMJ Build itself. What Claude looks up or prepares goes through that server with your login. The plugin itself stores nothing. What you attach to a chat is handled by Anthropic under its terms.
 
-[Privacy policy](https://portal.jmjbillings.com/privacy-policy)
+[Privacy policy](https://billings.jmjlogic.com/privacy-policy)
 
 ## Claude Code
 
@@ -75,7 +75,7 @@ If Claude Code lists a jmj-build server from this plugin and asks you to sign in
 - **The approval link has expired.** Links work for 24 hours, also after a question in the chat that you did not answer. Ask Claude to prepare it again and use only the new link.
 - **A tool says it is not part of JMJ Build for trades.** That is expected. Do that part in JMJ Build.
 
-Help: [Use JMJ Build from Claude](https://www.jmjbillings.com/build/claude), or write to info@jmjbillings.com.
+Help: [Use JMJ Build from Claude](https://www.jmjlogic.com/build/claude), or write to info@jmjlogic.com.
 
 ## License
 
