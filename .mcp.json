@@ -2,7 +2,7 @@
   "mcpServers": {
     "jmj-build": {
       "type": "http",
-      "url": "https://build.jmjbillings.com/mcp"
+      "url": "https://build.jmjlogic.com/mcp"
     }
   }
 }
