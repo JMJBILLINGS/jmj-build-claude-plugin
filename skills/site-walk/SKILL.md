@@ -13,9 +13,9 @@ One walk usually gives three things: what happened, what still has to be done, a
    - **To do:** each open point, with who and by when if they said it.
    - **Extra work:** something the customer asked for that is not in the job. This is a draft change order.
 3. The log goes on one schedule item. `whats_coming_up` with the job, the day as `from` and `to`, and `include_finished_and_moved: true` shows what was on that day. If more than one could be meant, ask which.
-4. For extra work, look up each item in `search_price_book` and tie the line to it when it matches. A cost or a price comes from the person, the price book or a vendor quote. If nobody gave one, leave it out: it shows as TBD. A quantity nobody gave is left out too, never 0. If it is not clear whether a number is their cost or the price to the customer, ask.
-5. Show the three lists and ask your open questions once, in one short message. A log entry cannot be edited or deleted later, and crew on that item can read it. So keep prices, complaints and anything about the customer out of the log.
-6. Prepare it all with one `preview_daily_log`: the log, `todos` and `change_order`. Leave out a part that is empty.
+4. For extra work, look up each item in `search_price_book` and tie the line to it when it matches. A cost or a price comes from the person, the price book or a vendor quote. If nobody gave one, leave it out: it shows as TBD. A quantity nobody gave is left out too, never 0. If it is not clear whether a number is their cost or the price to the customer, ask. The tax rate is the signed contract's. If the person wants another, or the job has no signed contract with a rate, ask for it and give it as `tax_rate_pct`. 0 means no tax.
+5. Show the three lists and ask your open questions once, in one short message, with the tax rate if you need it. A log entry cannot be edited or deleted later, and crew on that item can read it. So keep prices, complaints and anything about the customer out of the log.
+6. Prepare it all with one `preview_daily_log`: the log, `todos` and `change_order`. Leave out a part that is empty. If the tool does not list `todos` or `change_order`, say so and prepare those parts apart, with the tools below.
 
 If there is no log to write, use `preview_job_changes` for to-dos and `preview_change_order` for extra work instead.
 

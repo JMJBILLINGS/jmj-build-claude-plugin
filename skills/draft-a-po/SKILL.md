@@ -11,7 +11,9 @@ description: Use when the person wants to write a purchase order or a work order
 4. Tie every line to an estimate line with `estimate_line_id`, or else to a price book item with `price_book_item_id`. Type a `name` only when neither matches. A quantity nobody gave is left out of the line, never 0: the tool turns down 0. A cost comes from the estimate, the price book, the person or a vendor quote. For a quote, read the cost from it and put its file name in `from_quote`. Leave a cost out if nobody gave one: it shows as TBD.
 5. Prepare it with `preview_purchase_order`. Use `type: "work_order"` for a subcontractor's labor. JMJ Build for trades has purchase orders only. If it asks whether it is one of some similar vendors, pass the question on.
 
-If other vendors gave a price for the same work, put those bids in `internal_note`, one line each. Only the office sees that note. Never put another vendor's price in a line name: the vendor reads those.
+If other vendors gave a price for the same work, put those bids in `internal_note`, one line each. Only the office sees that note. If the tool does not list this field, leave it out and say so. Never put another vendor's price in a line name: the vendor reads those.
+
+On a draft order, `internal_note` replaces the note that is there, and you cannot read the old one. Put the earlier bids in again. If this chat does not have them, ask the person first.
 
 To change a draft order, give its `purchase_order_id` and `edit_lines`. A line cannot be added to an order that is saved: prepare another order. Changes to an order always need approval on the page.
 

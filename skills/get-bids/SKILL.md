@@ -17,7 +17,7 @@ Keep the budget, the customer's price and any earlier price out of the request.
 
 ## 2. Find who to ask
 
-1. Call `find_people` with `kind: "vendor"` and `trade`. It gives each vendor's email, phone, insurance status and the last price paid for that work.
+1. Call `find_people` with `kind: "vendor"` and `trade`. It gives each vendor's email, phone, insurance status and the last price billed or ordered for that work. Say which of the two it is. If the tool does not list `trade`, leave it out, say so, and ask who does that work.
 2. Show the list. Say whose insurance is missing or out of date, and who has no email. The person chooses who to ask.
 3. If there are fewer than three, offer to look for a local company. Say that it is not in JMJ Build yet, and where you found it. Do not say it is good, licensed or insured unless its source says so.
 
@@ -29,7 +29,7 @@ Keep the budget, the customer's price and any earlier price out of the request.
 
 ## 4. Watch for answers
 
-- If this app can run a scheduled check and the person's email is connected, offer one: once a day until the due date, it looks for replies from these vendors only. Otherwise the person says "check the bids".
+- If this app can run a scheduled check and the person's email is connected, offer one: once a day until the due date, it looks for replies from these vendors only. It only reads and reports: it sends nothing and prepares nothing. Otherwise the person says "check the bids".
 - A price that came by text or phone counts too. The person can paste it or add a screenshot.
 - Stop and ask the person when a reply changes the scope, for example other material, fewer rooms or a different date. If they accept the change, write a message that gives the new scope to every bidder.
 - Never tell one bidder another bidder's price or name, also not as a hint such as "you are a little high".
@@ -44,7 +44,7 @@ Then follow the compare-bids guide: like for like, with what each bid leaves out
 ## 6. Draft the order
 
 1. Follow the draft-a-po guide with the chosen bid's costs and its file name. If that vendor is not in JMJ Build, give the name, email and phone.
-2. Put the bids that were not chosen in `internal_note` of `preview_purchase_order`, one line each: vendor, total, what it left out, date. Only the office sees that note. Never put another bidder's price in a line name or anywhere else on the order: the vendor reads those.
+2. Put the bids that were not chosen in `internal_note` of `preview_purchase_order`, one line each: vendor, total, what it left out, date. Only the office sees that note. If the tool does not list this field, leave it out and say so. Never put another bidder's price in a line name or anywhere else on the order: the vendor reads those.
 3. After the person approves the draft, the order is under "Needs approval" in JMJ Build. They approve it and send it from there.
 
 If the job is not sold yet, an order has to wait. Offer to put the chosen cost on the draft estimate with the estimate-a-job guide, and say that the other bids are then kept in this chat only.
