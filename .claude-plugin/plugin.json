@@ -1,8 +1,8 @@
 {
   "name": "jmj-build",
   "displayName": "JMJ Build",
-  "version": "1.0.2",
-  "description": "Estimate jobs from plans or notes, draft purchase orders, compare bids, write daily logs and see what needs you today, with your own JMJ Build jobs. Nothing is sent to a customer or vendor.",
+  "version": "1.1.0",
+  "description": "Bring in your lists, estimate jobs from plans or notes, get and compare bids, draft purchase orders, write up site walks and see what needs you today, with your own JMJ Build jobs. Nothing is sent to a customer or vendor.",
   "author": {
     "name": "JMJ Billing LLC",
     "url": "https://www.jmjbillings.com"
