@@ -11,6 +11,10 @@ description: Use when the person wants to write a purchase order or a work order
 4. Tie every line to an estimate line with `estimate_line_id`, or else to a price book item with `price_book_item_id`. Type a `name` only when neither matches. A quantity nobody gave is left out of the line, never 0: the tool turns down 0. A cost comes from the estimate, the price book, the person or a vendor quote. For a quote, read the cost from it and put its file name in `from_quote`. Leave a cost out if nobody gave one: it shows as TBD.
 5. Prepare it with `preview_purchase_order`. Use `type: "work_order"` for a subcontractor's labor. JMJ Build for trades has purchase orders only. If it asks whether it is one of some similar vendors, pass the question on.
 
+If other vendors gave a price for the same work, put those bids in `internal_note`, one line each. Only the office sees that note. If the tool does not list this field, leave it out and say so. Never put another vendor's price in a line name: the vendor reads those.
+
+On a draft order, `internal_note` replaces the note that is there, and you cannot read the old one. Put the earlier bids in again. If this chat does not have them, ask the person first.
+
 To change a draft order, give its `purchase_order_id` and `edit_lines`. A line cannot be added to an order that is saved: prepare another order. Changes to an order always need approval on the page.
 
 ## Finish
@@ -23,7 +27,7 @@ Look at the answer and tell the person which of these it is:
 - `saved: true` without `approved_in_chat`: it is saved already, because they turned on saving new items without approval. Say so, give `open_in_jmj`, and ask them to check it.
 - `turned_down: true` (it has no `approve_at`): they chose "Do not save", and nothing was made. Say so. Prepare it again only if they ask.
 - `already_decided`: it was answered before. Pass on what it says, as written, and give `approve_at` if the answer has it. Do not prepare it again on your own.
-- `approve_at`: it is waiting for approval on the page. This is also the answer when they closed the question or did not answer in time. Give the person that link, every time, and say they approve there. It works for 24 hours. If the answer has `waiting_because` or `not_saved`, say what it says. Nothing is saved yet, unless the answer has `nothing_made_yet: false` or `made_so_far`: then say that part of it may be saved already, and what `not_saved` says.
+- `approve_at`: it is waiting for approval on the page. This is also the answer when they closed the question or did not answer in time. Give the person that link, every time, and say they approve there. It works for 7 days. If the answer has `waiting_because` or `not_saved`, say what it says. Nothing is saved yet, unless the answer has `nothing_made_yet: false` or `made_so_far`: then say that part of it may be saved already, and what `not_saved` says.
 - any other `saved: false`: say what the answer says is known, and follow it. Do not try again on your own.
 
 Pass on every line in `check`, and `also` if it is there.
