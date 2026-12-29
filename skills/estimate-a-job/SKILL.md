@@ -59,6 +59,7 @@ Then put the person's number on top, as `cost` or `price`. The budget after the 
 | The company's own price book item | Nothing more: its price is used |
 | The person says what it costs them | `cost`. JMJ Build adds the markup |
 | The person says what they charge | `price` |
+| The person says which markup to use | `markup_pct`: on one line, or once for all lines of the draft. JMJ Build works out each price from its cost, so never send that price yourself. A change order takes none |
 | A vendor or subcontractor quote | `cost`. Tell the person the file name and what it covers |
 | Nobody gave one | Leave it out. The line shows as TBD and is not in the total |
 
@@ -98,7 +99,7 @@ A price nobody has can stay open. Do not hold up the draft for it.
 - Put the sheet and the sum for each quantity read from plans in `basis`, in 200 characters or fewer. It is kept as an internal note on the line. Quantities from the person's notes do not go in `basis`, which is marked as coming from plans. Keep that working in the chat.
 - Line names and `detail` are read by the customer. Write them for the customer. The `title` of `preview_estimate` is saved as the estimate's note, and the customer can read that too.
 - If the answer asks whether it is one of some similar customers, pass the question on.
-- If it says the job is set to no markup, ask for the price to the customer.
+- If it says the job is set to no markup, ask for the price to the customer or, for an estimate, which markup to use.
 - Give the total from the answer, not one you added up.
 
 ## Finish
