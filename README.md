@@ -1,6 +1,6 @@
 # JMJ Build
 
-Thirteen guides that show Claude how to do office work for a contractor or a trade company, using the company's own jobs, prices and schedule in JMJ Build. Ask in plain words. Claude looks things up, prepares the work, and tells you what to check.
+Twelve guides that show Claude how to do office work for a contractor or a trade company, using the company's own jobs, prices and schedule in JMJ Build. Ask in plain words. Claude looks things up, prepares the work, and tells you what to check.
 
 ## What you need
 
@@ -28,7 +28,6 @@ In Claude, open the plugins page, select JMJ Build and select Add.
 | site-walk | Turns your notes from a walk into a log entry, to-dos and a draft change order, with one approval |
 | daily-log | Writes up what happened on site |
 | customer-update | Writes an update for you to send to a customer |
-| where-does-it-stand | For companies that also have JMJ Billings: how late an invoice is, what was sent, any reply and what is next |
 | similar-jobs | Checks a job or an estimate against your finished jobs |
 
 ## Try it
@@ -40,7 +39,6 @@ In Claude, open the plugins page, select JMJ Build and select Add.
 - "Get me three bids for the tile, due Friday."
 - "Compare these two quotes for the framing."
 - "I just walked the Ellis job. Here are my notes."
-- "Where does the Henderson invoice stand?"
 - "Write a purchase order for the lumber on my deck job, with the costs from this quote." The job has to be sold. If it is not, Claude offers to put the costs on its draft estimate instead.
 
 ## Estimating from plans or notes
@@ -61,7 +59,6 @@ In Claude, open the plugins page, select JMJ Build and select Add.
 - If the account owner allows it and you turn it on for yourself, new items such as jobs, drafts and to-dos are saved without that step. Changes to what is already there, crew on a schedule item, daily log entries, site walks, imports, publishing a schedule and approving a purchase order always need your approval.
 - Claude cannot send an estimate or an order, pay anything or delete anything in JMJ Build. You do that there.
 - Claude cannot hand a file to JMJ Build or open one stored there. To bring in a list, it gives you a link to the import page, or puts in the rows you pasted. Attach plans and quotes to the chat.
-- With JMJ Billings, Claude can look at where your open invoices stand, if you allow it when you connect. It sees no amounts there and cannot change anything. If you connected before this was added, connect again to allow it.
 - Messages to vendors go from your own email, after you approve them. JMJ Build does not read your inbox.
 - Amounts from QuickBooks are not shown.
 - JMJ Build for trades has no full estimates or budgets here. The guides say what works instead, such as a takeoff table you can use for a quick quote.
